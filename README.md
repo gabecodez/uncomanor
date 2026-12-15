@@ -1,29 +1,13 @@
-# bun-react-tailwind-shadcn-template
+# The Uncomanor
 
-To install dependencies:
+A retrospective website for The Uncomanor, an independent technology and politics publication active from 2020 to 2022.
 
-```bash
-bun install
-```
+[Visit the retrospective](https://uncomanor.com/)
 
-To start a development server:
+## Run locally
 
-```bash
-bun dev
-```
+Use Bun 1.4.5 as pinned in the deployment workflow. Run `bun install --frozen-lockfile`, `bun dev`, and `bun run build`. Open `http://localhost:3000` for local preview.
 
-To run for production:
+## Development
 
-```bash
-bun start
-```
-
-To type check:
-
-```bash
-bun check
-```
-
-Run `bun fmt` to format the code.
-
-This project was created using `bun init` in bun v1.4.5. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+`src/App.tsx` contains the retrospective, `src/index.css` styles it, and `build.ts` produces `dist/` for GitHub Pages. Preview content changes at phone and desktop widths.

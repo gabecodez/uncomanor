@@ -1,11 +1,11 @@
 import credits from "./credits.json";
 
 export const subjects = {
-  Science: "Look up at the night sky and trace what you see back to light, motion, and matter.",
-  History: "Investigate the decisions, inventions, and turning points that changed how people lived.",
-  Technology: "Follow a message through the systems that connect our computers and phones.",
-  Politics: "Follow a vote, a bill, or a nomination through the institutions of American government.",
-  Culture: "Learn to read a painting, a print, or a poem by looking closely at the artist’s choices.",
+  Science: "Explore the seasons, tides, eclipses, and the night sky through everyday observations and the science behind them.",
+  History: "Explore history through the Rosetta Stone, the fall of Rome, the opening of the Berlin Wall, and other turning points.",
+  Technology: "Find out how GPS locates a phone, how a browser finds a website, and how light carries data through glass.",
+  Politics: "Explore U.S. government, from the census and congressional representation to presidential elections and constitutional amendments.",
+  Culture: "Look closely at paintings, prints, photographs, and poems to see how artists and writers shape what we notice.",
 };
 
 type Entry = {
@@ -13,6 +13,7 @@ type Entry = {
   topic: keyof typeof subjects;
   title: string;
   summary: string;
+  published: string;
   alt: string;
   credit: string;
   license?: "3.0" | "4.0";
@@ -22,7 +23,525 @@ type Entry = {
 
 const entries: Entry[] = [
 {
+  id: "seasons",
+  topic: "Science",
+  published: "2026-12-25",
+  title: "Why Do We Have Seasons?",
+  summary: "A short winter day and a long noon shadow tell the same story about the tilt of Earth’s axis.",
+  alt: "Trees in autumn color beside a pond in Dülmen, Germany",
+  credit: "Dietmar Rabich, color balance by Sting",
+  license: "4.0",
+  sources: {
+    "NASA Space Place • What causes the seasons?": "https://spaceplace.nasa.gov/seasons/en/",
+    "NASA Earth Observatory • An EPIC view of the seasons": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+  },
+  text: `Earth has seasons because its axis leans about 23.5 degrees away from a line perpendicular to the plane of its orbit. As Earth travels around the Sun, that lean changes both how long the Sun stays above the horizon and how directly its light strikes the ground.
+
+## A puzzle for January
+
+Earth comes closest to the Sun in early January. In Pennsylvania, the days are short and the ground may be frozen. At the same time, people in southern Argentina are enjoying long summer evenings. Both places share essentially the same distance from the Sun. How can one be warming while the other is cooling?
+
+Picture a globe with a pencil through its poles. Keep the northern tip pointing toward the same distant wall as you carry the globe around a lamp. Halfway around the lamp, the tip that leaned toward the light now leans away from it. Earth’s axis keeps much the same direction in space over the course of a year.
+
+## Two effects of the same tilt
+
+In June, a town in the northern United States spends more of each rotation on the sunlit side of Earth. The Sun rises earlier and sets later than it does in December. There are more hours in which sunlight can warm the ground.
+
+There is also a change at noon. Shine a flashlight straight down onto a sheet of paper. Now tilt the beam. The patch of light stretches into an oval. Roughly the same amount of light has to cover a larger area, so each square centimeter receives less. Winter sunlight arrives at a shallower angle and spreads out in much the same way.
+
+## Measure a season with a shadow
+
+Choose a vertical post on level ground. Once a month, record its shortest shadow around midday. In Lancaster, Pennsylvania, a one-meter post casts a shadow roughly 30 centimeters long at solar noon near the June solstice. Near the December solstice, its shadow stretches to about two meters.
+
+The post gives you a record of the Sun’s height even during an unusually warm winter week. Weather changes from day to day. The rise and fall of that noon shadow follows the geometry of the entire year.`
+},
+{
+  id: "rosetta-stone",
+  topic: "History",
+  published: "2026-12-25",
+  title: "How Did Scholars Read the Rosetta Stone?",
+  summary: "One royal name helped scholars connect Greek letters with Egyptian signs. Other inscriptions put their ideas to the test.",
+  alt: "The broken top and three bands of writing on the Rosetta Stone",
+  credit: "Hans Hillewaert",
+  license: "4.0",
+  sources: {
+    "British Museum • The Rosetta Stone": "https://www.britishmuseum.org/collection/object/Y_EA24",
+    "British Museum • Hieroglyphs, unlocking ancient Egypt (PDF)": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=28"
+  },
+  text: `The Rosetta Stone gave scholars a rare advantage. They could read one version of a decree and use it to ask specific questions about two unfamiliar scripts. One of the most productive questions was where to find the king’s name.
+
+## Count the languages carefully
+
+In 196 BCE a council of priests issued a decree honoring Ptolemy V. The surviving stone carries the decree in three scripts. At the top are Egyptian hieroglyphs. The middle section uses Demotic, a more cursive Egyptian script. At the bottom is ancient Greek.
+
+That makes two languages and three ways of writing. Think of a notice printed in Greek and then twice in English, once by hand and once in type. The analogy has limits, since the Egyptian versions use different forms of the language, but it explains why identifying a script and understanding a language are separate jobs.
+
+## Start with a name that repeats
+
+The Greek text supplied a list of names, titles, and honors that might also appear in the Egyptian passages. In the hieroglyphs, oval frames called cartouches drew attention to royal names. Thomas Young linked a group of signs in a cartouche to Ptolemy and worked out sound values for several signs.
+
+Suppose two names in a familiar alphabet share a few sounds. If you can identify both names in an unfamiliar script, you can predict which signs might recur. Other monuments supplied comparisons, including a cartouche identified as Cleopatra. A proposed reading could succeed in one name and fail in another.
+
+## Beyond Greek rulers
+
+An important question remained. Did Egyptian scribes use sound signs only when they had to spell a foreign name? Jean-François Champollion applied his knowledge of Coptic, a later form of Egyptian, to much older royal names. His breakthrough in 1822 helped show that sound was fundamental to the writing system.
+
+Some signs could represent sounds, some whole words, and others could hint at the category of a word without being pronounced. That mixture explains why a simple substitution alphabet would have left much of the inscription unreadable.`
+},
+{
+  id: "gps",
+  topic: "Technology",
+  published: "2026-12-25",
+  title: "How Does GPS Know Where You Are?",
+  summary: "A tiny error in a clock can put a location hundreds of meters off course. A fourth satellite helps a receiver correct it.",
+  alt: "Illustration of a GPS III satellite above Earth",
+  credit: "U.S. Air Force",
+  sources: {
+    "NASA Space Place • How does GPS work?": "https://spaceplace.nasa.gov/gps/en/",
+    "GPS.gov • Timing and navigation (PDF)": "https://www.gps.gov/sites/default/files/2025-08/Educational_Poster.pdf#page=1",
+    "GPS.gov • Accuracy": "https://www.gps.gov/gps-accuracy"
+  },
+  text: `A GPS receiver estimates how far it is from satellites whose positions it can calculate. It then finds the location that best fits those distances. The satellites broadcast timing and orbit information continuously. They can do their job without learning who is listening.
+
+## Turning a delay into a distance
+
+A radio signal travels at about 300,000 kilometers per second in a vacuum. Suppose a signal spends 0.07 seconds traveling to a receiver. Multiply the speed by the travel time and you get about 21,000 kilometers.
+
+That seems straightforward until you ask which clock measured the delay. The transmission time came from a satellite. The arrival time came from a receiver with a much cheaper clock. If the two disagree by just one millionth of a second, the apparent distance shifts by about 300 meters.
+
+## What the fourth satellite contributes
+
+Imagine someone tells you that you are exactly five kilometers from a lighthouse. On a flat map, you could be anywhere on a circle. A distance from a second lighthouse narrows the possibilities to at most two points. A third measurement can settle which point is yours.
+
+GPS works in three dimensions, so the distance surfaces are spheres. The receiver also has to solve for its clock error. The same clock affects all the measurements taken at a given moment. Four satellites in a suitable arrangement provide enough information to estimate three position coordinates and that shared time offset.
+
+A receiver with more satellites can compare extra measurements. Satellites spread across the sky generally give stronger clues about location than a cluster in one direction.
+
+## Why the dot wanders downtown
+
+Tall buildings block some signals and reflect others. A signal that reaches your phone after bouncing off an office tower has traveled farther than the direct path. A receiver can mistake the extra travel time for extra distance.
+
+That is one reason a blue dot can drift to the other side of a street while you stand still. There is another possibility if the dot consistently misses the same doorway. The coordinates may be reasonable and the building outline on the map may be misplaced.`
+},
+{
+  id: "senate",
+  topic: "Politics",
+  published: "2026-12-25",
+  title: "Why Does Each State Have Two Senators?",
+  summary: "A dispute in Philadelphia in 1787 gave the House and Senate different ways to represent the same country.",
+  alt: "Ralph Earl’s portrait of Connecticut delegate Roger Sherman",
+  credit: "Ralph Earl",
+  sources: {
+    "U.S. Senate • Equal state representation": "https://www.senate.gov/about/origins-foundations/senate-and-constitution/equal-state-representation.htm",
+    "U.S. Senate • The Great Compromise": "https://www.senate.gov/about/origins-foundations/senate-and-constitution/great-compromise.htm",
+    "National Archives • The Seventeenth Amendment": "https://www.archives.gov/milestone-documents/17th-amendment"
+  },
+  text: `Each state has two senators because the Constitution gives every state an equal delegation in one chamber of Congress. Population determines how many seats a state gets in the other chamber, the House of Representatives. These two rules grew out of a fight over who could be outvoted.
+
+## Two ways to count a majority
+
+Imagine a union of three states with populations of one million, one million, and eight million. If a ten-seat assembly divided seats exactly by population, the largest state would have eight seats. Its delegation could carry a vote on its own if all eight members agreed.
+
+Give each state an equal vote and the two smaller states could prevail together, even though only a fifth of the population lives there. Each arrangement gives someone a reason to fear being permanently outvoted.
+
+## What the delegates settled
+
+At the Constitutional Convention, the Virginia Plan proposed representation related to state size in both chambers. Small-state delegates defended the equal standing of states under the Articles of Confederation. Connecticut delegates Roger Sherman and Oliver Ellsworth helped develop a compromise. In July 1787 the convention agreed to a population-based House and equal representation in the Senate.
+
+Equality settled how states would compare with one another. The size of a delegation was a separate choice. The Constitution specified two members per state, each with an individual vote. That distinction matters when senators from the same state disagree. They can vote on opposite sides of a bill, and both votes count.
+
+## What changed when voters took over
+
+Originally, state legislatures selected senators. The Seventeenth Amendment, ratified in 1913, shifted the choice to voters in each state. It retained two seats and six-year terms.
+
+Return to the three-state example. Under a two-chamber system, a proposal that passes the population-based assembly can still fail in the chamber with equal delegations. A coalition of smaller states faces the same obstacle in reverse. A federal bill has to win approval under both counting rules.`
+},
+{
+  id: "perspective",
+  topic: "Culture",
+  published: "2026-12-25",
+  title: "How Artists Create Depth on a Flat Surface",
+  summary: "Trace the architecture in Raphael’s School of Athens to find the point where the painted room appears to recede.",
+  alt: "Philosophers gathered beneath the vaulted arches of Raphael’s School of Athens",
+  credit: "Raphael, The School of Athens",
+  sources: {
+    "Smarthistory • The School of Athens": "https://smarthistory.org/raphael-school-of-athens/",
+    "Smarthistory • How one-point linear perspective works": "https://smarthistory.org/how-one-point-linear-perspective-works"
+  },
+  text: `Look at the people at the top of the steps in Raphael’s School of Athens. Two men stand in the center, framed by arch after arch. Even if you have never heard of Plato or Aristotle, the architecture tells you where to look. Its lines lead toward a point between them.
+
+## Find the edges that run away from you
+
+Hold a straightedge against the image. Start with a straight molding high on the left wall that appears to run into the distance. Extend it toward the center. Now try its counterpart on the right. The two paths meet close to the central figures.
+
+In the imaginary building those edges run parallel. In the picture the gap between them narrows with distance. The point where their projected lines meet is a vanishing point. In one-point perspective, a whole family of edges running directly away from the viewer shares one such point.
+
+The curved tops of the arches make tempting guides, but they change direction as they rise. The horizontal front edges of the stairs are also poor guides. They run across our view. Choosing which lines to follow is the most important part of the exercise.
+
+## Locate the viewer
+
+Draw a horizontal line through the vanishing point. For a level view of this room, that line marks the height of the imagined viewer’s eyes. It can be useful even in a painting with no visible outdoor horizon.
+
+Try sketching a box below that line. Connect the corners of its front face toward the vanishing point to draw the sides. You can see the top of the box. Place the box above the line and you see its underside instead.
+
+## What happens if you cover the architecture?
+
+Hide the upper half of the fresco. The people still occupy different depths. One shoulder hides part of another figure. Bodies in the foreground are larger than many on the landing. A seated figure interrupts the long edge of a step.
+
+These overlaps and changes of scale work independently of the straight lines. Raphael uses several clues to build a convincing room, then places two philosophers where the geometry draws your attention.`
+},
+{
+  id: "tides",
+  topic: "Science",
+  published: "2026-12-25",
+  title: "Why Are Some High Tides Higher Than Others?",
+  summary: "The Moon’s phase helps predict how far the water will rise and fall. The shape of a harbor helps explain the local result.",
+  alt: "Boats resting on the exposed seabed at Gorey Harbour in Jersey",
+  credit: "FoxyOrange",
+  license: "3.0",
+  sources: {
+    "NOAA • Spring and neap tides": "https://oceanservice.noaa.gov/facts/springtide.html",
+    "NOAA • Types and causes of tidal cycles": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+    "NOAA • How frequently do tides occur?": "https://oceanservice.noaa.gov/facts/tidefrequency.html"
+  },
+  text: `A tide table can give two very different heights for high water at the same pier on the same day. Come back a week later and the whole range may have shrunk. To make sense of the numbers, separate three questions. How far does the water move vertically? How often does it turn? What does the local shoreline do to the incoming tide?
+
+## Read the range first
+
+Suppose a table lists a morning high of 4.8 meters and the following low at 0.9 meters. Both heights use the same local reference level. Subtract them to get a tidal range of 3.9 meters. A week later, a high of 3.7 and a low of 1.8 give a range of just 1.9 meters.
+
+The change in the low matters as much as the change in the high. Someone studying when a mudflat emerges would learn relatively little by comparing only the highest water marks.
+
+## Check the phase of the Moon
+
+The Moon pulls a little more strongly on the side of Earth nearest to it than on the far side. These differences in gravitational pull help drive the tides. The Sun also produces a tidal effect.
+
+Around new moon and full moon, the Earth, Moon, and Sun line up. Their tidal effects reinforce each other and the range tends to increase. These are spring tides, which happen in every season. Around the first and third quarters, the directions to the Moon and Sun make roughly a right angle. Their tidal effects partly offset each other. These smaller ranges are called neap tides.
+
+## Why neighboring ports need different tables
+
+Continents interrupt the motion of the oceans. Water travels through basins of different depths and enters bays of different shapes. Some basins respond especially strongly to a particular tidal rhythm, much as water in a bathtub can slosh higher when pushed at just the right interval.
+
+Some coasts see two nearly equal highs in a lunar day. Others get two unequal highs or just one. Use the lunar phase to anticipate a broad pattern, then compare the actual predictions for each harbor. The same Moon can produce quite different days on two beaches.`
+},
+{
+  id: "railroad",
+  topic: "History",
+  published: "2026-12-25",
+  title: "Who Built the First U.S. Transcontinental Railroad?",
+  summary: "A famous photograph shows two locomotives meeting in Utah. The years of labor behind that moment are harder to see.",
+  alt: "Workers standing on and between two locomotives at Promontory Summit in 1869",
+  credit: "Andrew J. Russell",
+  sources: {
+    "National Park Service • Golden Spike": "https://www.nps.gov/articles/getaway-gosp.htm",
+    "National Park Service • Chinese labor and the iron road": "https://www.nps.gov/gosp/learn/historyculture/chinese-labor-and-the-iron-road.htm",
+    "National Park Service • Indigenous people": "https://www.nps.gov/gosp/learn/historyculture/indigenous-people.htm"
+  },
+  text: `On May 10, 1869, a crowd gathered at Promontory Summit in Utah Territory to celebrate the joining of two railroads. The Central Pacific had built east from Sacramento, California. The Union Pacific had built west from Omaha, Nebraska. Their meeting connected the Pacific coast to the rail networks of the eastern United States.
+
+## Before the track came the roadbed
+
+The last spike made an excellent subject for a ceremony. Yet a crew could lay a rail only after someone had turned uneven land into a path that a train could climb. Surveyors located a route. Grading crews cut into hillsides and filled hollows. Other workers built bridges and opened tunnels.
+
+A mile of finished track through open country and a mile through the Sierra Nevada look much the same on a small map. The map gives little hint of the difference in labor. In the mountains, crews worked through hard granite and faced heavy winter snow. Slow progress at a single tunnel could delay the line beyond it.
+
+## Who did the work?
+
+Thousands of Chinese workers formed the majority of the Central Pacific construction workforce. Many came from Guangdong in southern China. Their jobs included grading, tunneling, and laying track. In 1867 thousands went on strike over wages and working conditions. The action showed how much the company depended on workers who had little say in setting the terms of their employment.
+
+Irish immigrants and veterans of the Civil War were among those who worked on the Union Pacific. Both railroads also depended on people supplying food, timber, tools, and draft animals to camps that moved as construction advanced.
+
+## Whose land did the line cross?
+
+The National Park Service identifies at least fifteen Native nations whose homelands the railroad crossed. Trains brought more settlers and commercial hunters into the West. Construction and settlement disrupted travel, hunting, and access to resources that communities already used.
+
+Return to the photograph. It tells us a great deal about how railroad officials and workers marked the joining of the rails. To find out who made the journey possible and who bore its costs, we have to look far beyond that short stretch of track.`
+},
+{
+  id: "dns",
+  topic: "Technology",
+  published: "2026-12-25",
+  title: "What Happens When You Type a Domain Name?",
+  summary: "A DNS lookup follows a chain of referrals. A saved answer can let your next visit skip most of the trip.",
+  alt: "An operator looking at monitoring screens in a network operations center",
+  credit: "Gsmith1of2",
+  sources: {
+    "Cloudflare • How DNS works": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "Cloudflare • Types of DNS servers": "https://www.cloudflare.com/learning/dns/what-is-a-dns-server/"
+  },
+  text: `Type uncomanor.com into a browser and it needs a way to reach a machine that can serve the site. The Domain Name System, or DNS, supplies records associated with the name. Among them are addresses that computers use to send traffic across the Internet.
+
+## Start with the part on the right
+
+Consider the address https://uncomanor.com/articles/moon/. The hostname is uncomanor.com. The part beginning with /articles/ is a path. It matters to the web server, but a DNS lookup for the page does not need it.
+
+Your device usually asks a service called a recursive resolver to find an answer. If it already has a usable answer in memory, the work may end there. Imagine instead that its cache is empty.
+
+The resolver starts by asking a root server where to find the servers responsible for .com. A .com server then points it toward the servers responsible for uncomanor.com. Those authoritative servers publish the domain’s records. Each level can direct the resolver to the next without keeping a copy of every address on the Internet.
+
+## What comes back?
+
+An A record contains an IPv4 address. An AAAA record contains an IPv6 address. A name can have several addresses, and a record called a CNAME can point to another name that needs its own lookup.
+
+Think of a large site that serves readers from several regions. Two people who enter exactly the same name may receive different usable addresses. A single result from your laptop tells you what your resolver returned for that request.
+
+## Why a move takes time
+
+Suppose a resolver saves an address at noon with a time to live of 3,600 seconds. At 12:10 the site operator changes the address on the authoritative server. At 12:20 that resolver may still give out the old address. A different resolver making its first lookup at 12:20 can already have the new one.
+
+Once the browser has an address, it still has to contact the server and ask for the page. A browser can therefore find a domain successfully and still get a message that a particular article is missing.`
+},
+{
+  id: "census",
+  topic: "Politics",
+  published: "2026-12-25",
+  title: "How the Census Divides 435 House Seats",
+  summary: "An extra seat goes to the state with the highest priority value. A two-state example shows why the largest state doesn’t always win it.",
+  alt: "The dome of the U.S. Capitol illuminated against a dark sky",
+  credit: "Diliff",
+  license: "3.0",
+  sources: {
+    "Census Bureau • Computing apportionment": "https://www.census.gov/topics/public-sector/congressional-apportionment/about/computing.html",
+    "Census Bureau • Apportionment questions": "https://www.census.gov/topics/public-sector/congressional-apportionment/about/faqs.html"
+  },
+  text: `Every ten years the United States uses census population counts to divide the 435 voting seats in the House of Representatives among the states. This is called apportionment. Each state is guaranteed one seat. That leaves 385 seats to assign.
+
+## What makes the next seat valuable?
+
+Say a state with a million people has one representative. Give it a second and the average number of people per representative falls from one million to 500,000. Give the same extra seat to a state with ten million people and ten representatives. Its average falls from one million to about 909,000.
+
+The two states started with the same average. One seat changed that average far more in the smaller state. Whole seats make it difficult to keep representation in perfect proportion.
+
+## Try the Census Bureau’s calculation
+
+The method of equal proportions gives each possible next seat a priority value. Multiply the state’s current number of seats by the number it would have after gaining one. Take the square root of that product. Divide the state’s apportionment population by the result.
+
+Imagine State A has one million people and two seats. Its priority for a third seat is one million divided by the square root of six, or about 408,248.
+
+State B has 1.3 million people and three seats. Its priority for a fourth is 1.3 million divided by the square root of twelve, or about 375,278. Between these two candidates, State A gets the seat. Its smaller population produced a higher priority because of how many seats it already had.
+
+The Census Bureau can calculate a list of priority values for successive seats in each state, rank the values together, and take the highest 385. The last entry on that list determines which state receives seat number 435.
+
+## When do district lines change?
+
+The calculation ends with a number of seats for each state. A separate process called redistricting determines which voters live in each district. A state can keep the same number of representatives and still need a new map if its population has moved from one part of the state to another.`
+},
+{
+  id: "daguerreotype",
+  topic: "Culture",
+  published: "2026-12-25",
+  title: "Why Does This Early Photograph of Paris Look Empty?",
+  summary: "A long exposure erased much of the traffic on the Boulevard du Temple. A figure near the curb stayed long enough to leave a trace.",
+  alt: "Louis Daguerre’s view down the Boulevard du Temple in Paris",
+  credit: "Louis Daguerre",
+  sources: {
+    "Library of Congress • Daguerreotypes": "https://www.loc.gov/rr/print/coll/589_daguerre.html",
+    "Smarthistory • Daguerre’s Paris Boulevard": "https://smarthistory.org/daguerre-paris-boulevard"
+  },
+  text: `Near the lower left of Louis Daguerre’s view of the Boulevard du Temple, a small figure stands with one leg raised. The familiar explanation is that someone stopped to have a shoe polished. Look up the broad street and the puzzle becomes clear. Where is everybody else?
+
+## What a camera records over time
+
+Daguerre made this Paris street scene in the late 1830s. His process required a long exposure. The plate accumulated the effects of light over a span of minutes. The building across the street occupied the same place in the frame for that entire interval.
+
+Imagine that a patch of pavement is visible for 299 seconds of a five-minute exposure. For one second a person walks across it. Almost all the light reaching that part of the plate comes from the pavement. The moving person contributes too little to form a clear silhouette. The five minutes here are an example, since the exact duration of the exposure is uncertain.
+
+A shoe being polished provides an unusual opportunity. The customer has a reason to keep one foot still. Even if a head turns or a hand moves, parts of the body can remain in place long enough to register.
+
+## An image on a mirror
+
+A daguerreotype forms on a highly polished, silver-coated copper plate. Look at one from the wrong angle and you may see your own reflection. Change the angle and details emerge. Light scattered by the image and light reflected by the polished surface reach your eye differently.
+
+The plate that went into the camera is itself the finished photograph. There is no separate negative from which to print a stack of identical pictures. Making a second version could involve photographing the first one.
+
+## How much can we infer?
+
+The picture gives strong evidence about the shape of roofs, the spacing of windows, and the route of the road. It gives poor evidence about the volume of traffic. The same physical process that preserved the architecture made movement hard to see.
+
+That distinction matters whenever we read a photograph as a historical document. Before drawing a conclusion from an absence, ask how long the missing subject would have had to stand still.`
+},
+{
+  id: "eclipse",
+  topic: "Science",
+  published: "2026-12-25",
+  title: "Why Isn’t There a Solar Eclipse Every Month?",
+  summary: "The Moon passes between Earth and the Sun at every new moon. Usually its shadow misses us entirely.",
+  alt: "The Sun’s bright corona around the black disk of the Moon during a total solar eclipse",
+  credit: "Luc Viatour",
+  license: "3.0",
+  sources: {
+    "NASA • Types of solar eclipses": "https://science.nasa.gov/eclipses/types/",
+    "NASA • Eclipse geometry": "https://science.nasa.gov/eclipses/geometry/"
+  },
+  text: `A solar eclipse needs a new moon and a second coincidence. The Moon has to be very close to the plane in which Earth travels around the Sun. Its orbit tilts about five degrees relative to that plane. Most months the Moon passes a little above or below the line we need for an eclipse.
+
+## The view from the side
+
+Place a coin flat on a table and imagine its rim is Earth’s path around the Sun. Now picture a much smaller hoop around a point on that rim. Tip the hoop a little so half of it sits above the tabletop and half below.
+
+The hoop crosses the tabletop in two places. Astronomers call these crossings nodes. At one, the Moon is moving north through the plane. At the other, it is moving south.
+
+As seen from Earth, both the Sun and Moon are roughly half a degree across. A five-degree tilt can therefore put many apparent Moon widths between their centers. A diagram drawn from directly above the table hides this separation.
+
+## Why eclipses come in seasons
+
+Roughly twice a year, the direction from Earth to the Sun lines up with the neighborhood of a node. For several weeks the geometry favors eclipses. A new moon during that window can cast a shadow on Earth. A full moon near the other node can pass through Earth’s shadow, producing a lunar eclipse.
+
+That is why calendars sometimes show a lunar eclipse and a solar eclipse only about two weeks apart. They belong to different phases of the same favorable alignment.
+
+## What decides whether the Sun disappears completely?
+
+The Moon’s orbit is slightly elongated. When it is farther away, it can look too small to cover the Sun even when the centers line up perfectly. A bright ring remains around the Moon. This is an annular eclipse.
+
+When the Moon looks large enough, observers inside the dark central part of its shadow experience totality. People a short distance outside that path see part of the Sun remain uncovered. The same alignment can produce very different views from neighboring towns.`
+},
+{
+  id: "berlin-wall",
+  topic: "History",
+  published: "2026-12-25",
+  title: "How the Berlin Wall Opened in One Night",
+  summary: "On November 9, 1989, a televised announcement reached East Berliners before the guards had clear instructions.",
+  alt: "People standing on the Berlin Wall in front of the Brandenburg Gate in 1989",
+  credit: "Unknown photographer, reproduction by Lear 21",
+  license: "3.0",
+  sources: {
+    "Chronicle of the Wall • November 1989": "https://www.chronik-der-mauer.de/en/chronicle/_year1989/_month11/?moc=1&month=11&opennid=182521&year=1989",
+    "Berlin State Monuments Office • Bornholmer Straße": "https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/bornholmer-strasse-649637.en.php"
+  },
+  text: `On the evening of November 9, 1989, people in East Berlin heard that they could travel west. Many went straight to a border crossing. The guards they met were still operating under rules that restricted travel. The gap between those two understandings of the evening lasted only hours.
+
+## Why travel rules were changing
+
+For months, East Germans had been leaving through other countries. Hungary’s opening of its border with Austria gave people a route west. Inside East Germany, growing demonstrations pressed the government for political change and the freedom to travel.
+
+Officials worked on rules that would make it easier to leave through regular checkpoints. There was still supposed to be a process for getting documents. Then the question of timing came up at a televised press conference.
+
+## What viewers heard
+
+Günter Schabowski, a senior East German official, read from a note describing the new travel arrangements. Asked when the change would take effect, he indicated that it applied immediately. News reports quickly carried the announcement to a much wider audience.
+
+Imagine hearing that report from an apartment a few streets from the border. Waiting for the next day’s newspaper meant risking a delay or a reversal. Walking down to the crossing offered a way to find out what the announcement meant. Thousands of people faced some version of that choice at once.
+
+## The decision at Bornholmer Straße
+
+People gathered at the checkpoint on Bornholmer Straße, where a bridge linked East and West Berlin. Guards sought instructions from superiors. Early efforts to reduce the pressure by letting some people through failed to disperse the crowd. Late that evening, the crossing opened to people in large numbers without the usual controls. Other checkpoints followed.
+
+The expression “fall of the Wall” can make it sound as if the concrete came down first. Much of it was still standing the next morning. What had broken down was the system that kept people from crossing. Dismantling the barrier took longer, and German reunification came on October 3, 1990.`
+},
+{
+  id: "web-cache",
+  topic: "Technology",
+  published: "2026-12-25",
+  title: "Why Does a Website Still Show an Old Page?",
+  summary: "A saved copy can survive a site update. Follow one page through a browser, a shared cache, and the original server.",
+  alt: "Computer equipment and a monitor in a server rack",
+  credit: "Jfreyre",
+  license: "3.0",
+  sources: {
+    "MDN • HTTP caching": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "MDN • The 304 status code": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304",
+    "MDN • Cache-Control": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+  },
+  text: `You correct a date on a website. Your phone shows the new date, while your laptop still shows the old one. Both devices may be following the instructions the website sent them. The clue is when each device last asked for the page.
+
+## A ten-minute example
+
+At 9:00 your laptop receives a page with the response header Cache-Control: max-age=600. The number is in seconds. Assuming the response was new when it arrived, the browser can generally reuse it for ten minutes without checking back.
+
+At 9:03 you publish the correction. At 9:04 your phone visits for the first time and gets the new text. At 9:05 you follow a link to the page on your laptop. It can still use the earlier copy. An edit on a server has no direct way to change a file already sitting in a browser cache.
+
+## What happens when time runs out?
+
+A saved response may include an ETag, a label for a version of a resource. Once the copy needs checking, the browser can send that label back in an If-None-Match header.
+
+If the label still matches, the server can reply with the status 304 Not Modified. That short answer tells the browser to reuse the content it already has. If the page has changed, the server can return a 200 response with the updated content and a new label.
+
+The instruction no-cache sounds as though it would prohibit storage. In HTTP it allows a copy to be stored but requires validation before reuse. The separate instruction no-store tells a cache to refrain from storing the response.
+
+## Why refreshing can give a mixed result
+
+A shared cache between your browser and the original server can also hold a copy. An Age header can tell you how many seconds a response has already aged on the way to you. That time counts toward the freshness limit.
+
+The page, its images, and its stylesheet also have separate addresses and can have separate lifetimes. If the corrected words appear inside an old layout, check which resource is stale. A fresh HTML response says very little about the age of the stylesheet it links to.`
+},
+{
+  id: "amendments",
+  topic: "Politics",
+  published: "2026-12-25",
+  title: "How Is the U.S. Constitution Amended?",
+  summary: "Tennessee’s vote in 1920 shows how the number of states determines the threshold for changing the Constitution.",
+  alt: "A pen laid across the document recording Tennessee’s ratification of the Nineteenth Amendment",
+  credit: "National Archives",
+  sources: {
+    "National Archives • Constitutional amendment process": "https://www.archives.gov/federal-register/constitution",
+    "National Archives • Article V": "https://www.archives.gov/federal-register/constitution/article-v.html",
+    "National Archives • The Nineteenth Amendment": "https://www.archives.gov/milestone-documents/19th-amendment"
+  },
+  text: `To change the U.S. Constitution under Article V, an amendment must clear two stages. First someone with constitutional authority must propose the text. Then three-fourths of the states must ratify it. A proposal can clear the first stage by an overwhelming margin and still fall short at the second.
+
+## Who can propose an amendment?
+
+The route used for every amendment ratified so far begins in Congress. A proposed amendment needs a two-thirds vote in each chamber. The House and Senate must agree on the wording. The joint resolution goes to the states without requiring the president’s signature.
+
+The other route starts with state legislatures. If two-thirds of them apply for a convention to propose amendments, Congress must call one. With 50 states, reaching two-thirds takes 34 legislatures. A convention could propose language. Its proposals would still have to win ratification.
+
+## Who gets to say yes?
+
+Congress chooses one of two methods for the states to consider a proposal. State legislatures can vote on it, or states can hold special ratifying conventions. The Twenty-first Amendment, which repealed national Prohibition, used state conventions.
+
+Either way, a state counts once. A unanimous vote in a large state contributes the same one ratification as a narrow victory in a small one. With 50 states, three-fourths works out to 37.5. Since a state cannot supply half a ratification, the threshold is 38.
+
+## Why Tennessee was number 36
+
+When Congress proposed the Nineteenth Amendment in 1919, there were 48 states. Three-fourths of 48 is exactly 36. Tennessee provided the decisive thirty-sixth ratification on August 18, 1920. The amendment prohibited denying or abridging a citizen’s right to vote on account of sex.
+
+The historical number is a useful check on the rule. If a textbook gives 38 as the number needed for an amendment today, that tells you the size of the Union assumed in its example. The fraction is the part that Article V fixes.`
+},
+{
+  id: "haiku",
+  topic: "Culture",
+  published: "2026-12-25",
+  title: "How to Read and Write a Haiku",
+  summary: "Two ordinary observations can make a poem. Try changing a line break to hear how the relationship between them shifts.",
+  alt: "Waterfall, trees, and brush writing in a landscape by Matsuo Bashō",
+  credit: "Matsuo Bashō",
+  sources: {
+    "Poetry Foundation • Haiku and hokku": "https://www.poetryfoundation.org/education/glossary/haiku-or-hokku",
+    "The Haiku Foundation • A short introduction": "https://thehaikufoundation.org/haiku-a-short-introduction-an-old-pond-comic-by-jessica-tremblay/"
+  },
+  text: `Try reading this short poem twice. On the second pass, pause after the first line.
+
+first frost
+the spare key leaves
+a shape in the grass
+
+The first line sets a season. The other two give us a small discovery. A key has been picked up, and its outline remains. The poem leaves room to wonder how long it lay there or who might need it.
+
+## What happens at the pause?
+
+A traditional Japanese haiku often uses a cutting word, or kireji, to mark a break or give a phrase particular force. In English, a line break, a dash, or a change of image can invite a similar pause. Readers get a moment to hold one observation in mind before encountering the next.
+
+In the example, “first frost” could lead to a wide view of a field or a street. Instead the eye moves close enough to see the shape of a key. That change in scale does much of the work.
+
+## What about five, seven, five?
+
+The familiar Japanese pattern counts sound units called morae. English speakers usually count syllables. The two systems divide speech differently. A long vowel in Japanese can take two morae while belonging to one syllable.
+
+Some English-language poets use five, seven, and five syllables as a constraint. Others choose a shorter form that lets each image stand without extra description. The poem above deliberately takes the shorter route.
+
+## Try a second version
+
+Start with an observation that places you in a season. Then write down one action you can see or hear. Try moving the seasonal phrase to the end.
+
+the spare key leaves
+a shape in the grass
+first frost
+
+Now the last line explains how the grass could keep an outline. The same words have turned a discovery into a small puzzle with an answer. When revising your own poem, try both orders before you count syllables. Which image do you want the reader to carry away?`
+},
+{
   id: "aurora", topic: "Science",
+  published: "2026-12-25",
   title: "What Causes the Northern Lights?",
   summary: "A burst of green light over Alaska begins with activity on the Sun. The color tells us which gases are glowing and how high they are.",
   alt: "Green curtains of aurora over snowy trees at Eielson Air Force Base in Alaska",
@@ -55,6 +574,7 @@ A camera can reveal another surprise. During a long exposure it collects faint l
 },
 {
   id: "rome", topic: "History",
+  published: "2026-12-25",
   title: "Why Did the Roman Empire Fall?",
   summary: "The year 476 marks the end of one imperial court. The eastern half of the Roman world had almost a thousand years ahead of it.",
   alt: "The surviving outer wall and arches of the Colosseum in Rome",
@@ -85,6 +605,7 @@ So the date you choose depends on the question. For the disappearance of the wes
 },
 {
   id: "fiber", topic: "Technology",
+  published: "2026-12-25",
   title: "How Do Fiber-Optic Cables Carry Data?",
   summary: "Follow a signal from a transmitter through a strand of glass and back into an electrical circuit.",
   alt: "Points of light at the ends of a bundle of optical fibers",
@@ -117,6 +638,7 @@ Engineers can amplify faint signals and compensate for spreading. They can also 
 },
 {
   id: "electoral-college", topic: "Politics",
+  published: "2026-12-25",
   title: "How Does the Electoral College Work?",
   summary: "A state’s popular vote determines which electors meet in December. Here’s how their votes add up.",
   alt: "The east front of the United States Capitol under a bright blue sky",
@@ -147,6 +669,7 @@ If no presidential candidate receives a majority of the appointed electors’ vo
 },
 {
   id: "great-wave", topic: "Culture",
+  published: "2026-12-25",
   title: "A Closer Look at Hokusai’s Great Wave",
   summary: "The smallest mountain in the picture gives this famous Japanese print its sense of scale.",
   alt: "A curling blue wave over three boats, with Mount Fuji in the distance",
@@ -177,6 +700,7 @@ A workshop could print many sheets from the same blocks. As the wood wore down, 
 },
 {
   id: "earthrise", topic: "Science",
+  published: "2026-12-25",
   title: "The Story Behind Apollo 8’s Earthrise",
   summary: "Why Earth appeared to climb above the Moon for three astronauts, even though it barely moves in the sky from the lunar surface.",
   alt: "A partly illuminated Earth suspended above the gray lunar horizon",
@@ -206,6 +730,7 @@ Rotate the image a quarter turn so the Moon runs up the side. The rocks now look
 },
 {
   id: "impressionism", topic: "Culture",
+  published: "2026-12-25",
   title: "How to Recognize an Impressionist Painting",
   summary: "In a harbor full of blue and gray, a handful of orange strokes can make the water shimmer.",
   alt: "A small orange sun reflected in the water of Monet’s hazy harbor",
@@ -235,6 +760,7 @@ One loose brushstroke cannot identify a movement. Put the visual evidence alongs
 },
 {
   id: "internet", topic: "Technology",
+  published: "2026-12-25",
   title: "Who Invented the Internet?",
   summary: "Three different problems gave us packet switching, a network of networks, and the World Wide Web.",
   alt: "The NeXT computer used as the first web server at CERN",
@@ -265,6 +791,7 @@ That distinction is visible on your phone. A browser can retrieve a page and a m
 },
 {
   id: "printing", topic: "History",
+  published: "2026-12-25",
   title: "How Movable Type Changed the Cost of a Book",
   summary: "A printer’s biggest investment came before the first page rolled off the press. Each extra copy changed the arithmetic.",
   alt: "An engraving of printers preparing type and working a hand press",
@@ -293,6 +820,7 @@ Look at two surviving Gutenberg Bibles. You may find the same lines of black tex
 },
 {
   id: "congress", topic: "Politics",
+  published: "2026-12-25",
   title: "How a Bill Becomes a Federal Law",
   summary: "Follow a proposal through two chambers of Congress and see what happens when the president leaves it unsigned.",
   alt: "A gathering in the U.S. Senate chamber",
@@ -323,6 +851,7 @@ When reading a headline about a bill that “passed,” check which chamber acte
 },
 {
   id: "moon", topic: "Science",
+  published: "2026-12-25",
   title: "Why Do We Always See the Same Side of the Moon?",
   summary: "A simple experiment with a chair shows how the Moon can spin and still keep the same face toward Earth.",
   alt: "The bright disk of the full Moon with dark volcanic plains",
@@ -352,6 +881,7 @@ The far side gets sunlight, too. At new moon, when the near side looks dark to u
 },
 {
   id: "emancipation", topic: "History",
+  published: "2026-12-25",
   title: "Whom Did the Emancipation Proclamation Free?",
   summary: "Read the geographic exceptions in Lincoln’s order to understand what it changed on January 1, 1863.",
   alt: "A family riding on horseback in Eastman Johnson’s A Ride for Liberty",
@@ -382,6 +912,7 @@ When tracing a particular family’s history, start with location and date. Read
 },
 {
   id: "web", topic: "Technology",
+  published: "2026-12-25",
   title: "The Web and the Internet, Explained",
   summary: "Opening a link involves an address, a request, and a network that can carry many kinds of traffic.",
   alt: "Rows of servers in a Wikimedia data center",
@@ -412,6 +943,7 @@ Open webmail in a browser and the layers overlap again. The browser uses web req
 },
 {
   id: "checks-and-balances", topic: "Politics",
+  published: "2026-12-25",
   title: "How Checks and Balances Work in Practice",
   summary: "A judicial vacancy shows why dividing government into branches and sharing a decision can happen at the same time.",
   alt: "Howard Chandler Christy’s painting of the signing of the U.S. Constitution",
@@ -445,6 +977,7 @@ For a nomination, the absence of a Senate vote can prevent confirmation. For a b
 },
 {
   id: "sonnet", topic: "Culture",
+  published: "2026-12-25",
   title: "What Makes a Poem a Sonnet?",
   summary: "Fourteen lines give you a first clue. The turn in a poem’s argument can tell you much more.",
   alt: "Two figures reading together in William Mulready’s The Sonnet",
@@ -475,11 +1008,18 @@ Modern poets sometimes loosen the meter, drop rhyme, or stretch the line count. 
 },
 ];
 
-export const articles = entries.map(entry => ({
+async function imageSize(file: string) {
+  const {width, height} = await new Bun.Image(Bun.file("public/images/" + file + ".webp")).metadata();
+  return {width, height};
+}
+
+export const articles = await Promise.all(entries.map(async entry => ({
+  size: await imageSize(entry.id),
+  small: await imageSize(entry.id + "-small"),
   ...entry,
   imageSource: credits[entry.id],
   path: `/articles/${entry.id}/`,
   minutes: Math.ceil(entry.text.split(/\s+/).length / 200),
   blocks: entry.text.split("\n\n"),
-}));
+})));
 export type Article = typeof articles[number];

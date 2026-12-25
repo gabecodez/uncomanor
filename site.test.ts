@@ -36,3 +36,27 @@ test("legacy publication links serve the canonical notices", async () => {
     expect(await Bun.file("dist/" + old + "/index.html").text()).toBe(await Bun.file("dist/" + canonical + "/index.html").text());
   }
 });
+
+test("canonical pages have distinct metadata, and article data agrees with each guide", async () => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const page of pages.filter(page => !page.private)) {
+    const html = await Bun.file("dist" + page.path + "index.html").text();
+    const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+    expect(title).toBeTruthy();
+    expect(titles.has(title!)).toBe(false);
+    titles.add(title!);
+    expect(descriptions.has(page.description)).toBe(false);
+    descriptions.add(page.description);
+    expect(html).toContain('rel="canonical" href="' + origin + page.path + '"');
+    expect(html).not.toContain('content="noindex"');
+    if (!page.article) continue;
+    const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1];
+    const [article, trail] = JSON.parse(json!);
+    expect(article.headline).toBe(page.title);
+    expect(article.mainEntityOfPage).toBe(origin + page.path);
+    expect(article.datePublished).toBe(page.article.published);
+    expect(trail.itemListElement.at(-1).item).toBe(article.mainEntityOfPage);
+    expect(page.article.size.width).toBeGreaterThan(0);
+  }
+});

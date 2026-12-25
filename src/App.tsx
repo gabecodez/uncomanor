@@ -12,7 +12,7 @@ export const pages: Page[] = [
   home,
   ...Object.entries(subjects).map(([topic, description]) => ({ path: topicPath(topic), topic, title: topic, description })),
   ...articles.map(article => ({ article, path: article.path, title: article.title, description: article.summary })),
-  { path: "/library/", title: "All articles", description },
+  { path: "/library/", title: "All articles", description: "Browse the full collection of illustrated explainers, with sources and related reading for each topic." },
   { path: "/search/", title: "Search", description, private: true },
   { path: "/saved/", title: "Saved articles", description: "Your reading list on this device.", private: true },
   { path: "/about/", title: "About The Uncomanor", description: "The publication, its history, and how to suggest a correction." },
@@ -51,11 +51,11 @@ function Header({ topic }: { topic?: string }) {
 }
 
 function Photo({ article: a, large = false, full = false }: { article: Article; large?: boolean; full?: boolean }) {
-  return <img className={"photo " + a.id} alt={a.alt}
+  return <img className={"photo " + a.id} alt={a.alt} width={a.size.width} height={a.size.height}
     loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : "auto"}
     src={"/images/" + a.id + (large ? "" : "-small") + ".webp"}
-    srcSet={a.id === "fiber" ? undefined : `/images/${a.id}-small.webp 580w, /images/${a.id}.webp 1560w`}
-    sizes={full ? "(max-width: 780px) 100vw, 760px" : large ? "(max-width: 800px) 100vw, 700px" : "(max-width: 580px) 95vw, 300px"}/>;
+    srcSet={a.small.width >= a.size.width ? undefined : `/images/${a.id}-small.webp ${a.small.width}w, /images/${a.id}.webp ${a.size.width}w`}
+    sizes={full ? "(max-width: 890px) 92vw, 820px" : large ? "(max-width: 800px) 100vw, 700px" : "(max-width: 580px) 95vw, 300px"}/>;
 }
 
 function Save({ a }: { a: Article }) {
@@ -106,11 +106,17 @@ function Home() {
       <div className="line"><Heading>More to Explore</Heading><a className="all" href="/library/">All articles <ArrowRight size={18}/></a></div>
       <Grid list={articles.slice(5,13)}/>
     </section>
+    <section className="more">
+      <Heading>From the Library</Heading>
+      <Grid list={articles.slice(13,17)}/>
+    </section>
   </>;
 }
 
 function Reading({ a }: { a: Article }) {
-  const related = articles.filter(other => other.id !== a.id && other.topic === a.topic);
+  const group = articles.filter(other => other.topic === a.topic);
+  const next = group.indexOf(a) + 1;
+  const related = [...group.slice(next), ...group.slice(0, next - 1)].slice(0,4);
   return <>
     <article className="reading">
       <div className="trail"><a href="/">Home</a><ChevronRight size={15}/><Tag a={a}/></div>
@@ -124,6 +130,7 @@ function Reading({ a }: { a: Article }) {
       </figure>
       <div className="prose">
         {a.blocks.map((block,i) => block.startsWith("## ") ? <h2 key={i}>{block.slice(3)}</h2> : <p key={i}>{block}</p>)}
+        <p className="published">Published <time dateTime={a.published}>{new Date(a.published).toLocaleDateString("en-US", {dateStyle:"long", timeZone:"UTC"})}</time></p>
         <section className="sources">
           <h2>Sources and further reading</h2>
           <ul>{Object.entries(a.sources).map(([name,url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
@@ -139,7 +146,7 @@ function Info({ path }: { path: string }) {
     <p>The Uncomanor began in Lancaster, Pennsylvania, where Gabe Sullivan published independent reporting and commentary about technology and politics from April 2020 to October 2022.</p>
     <p>Today the site is a collection of short, illustrated guides. Each starts with a question or an object you can examine, from a line of poetry to a photograph taken in lunar orbit.</p>
     <h2>How these guides are made</h2>
-    <p>The launch collection was written with AI assistance using the references linked in each guide. Those links lead to primary documents, museum collections, scientific agencies, and other background reading. Follow the credit below an image for its source and licensing details.</p>
+    <p>The guides were written with AI assistance using the references linked in each guide. Those links lead to primary documents, museum collections, scientific agencies, and other background reading. Follow the credit below an image for its source and licensing details.</p>
     <h2>Corrections and contact</h2>
     <p>To suggest a correction, <a href="https://github.com/gabecodez/uncomanor/issues/new">open a public issue on GitHub</a> with the article link, the passage in question, and a supporting source. Please leave personal information out of public reports.</p>
     <p><a href="https://web.archive.org/web/20221005224119/https://www.uncomanor.com/">Visit the October 2022 front page at the Internet Archive</a>.</p>
@@ -177,31 +184,51 @@ function Content({ page }: { page: Page }) {
 }
 
 export function App({ page }: { page: Page }) {
-  const title = page.path === "/" ? page.title + " | A Guide to Science, History & Culture" : page.title + " | The Uncomanor";
+  const title = page.path === "/" ? "The Uncomanor | Science, History, Technology, Politics & Culture"
+    : page.path === "/about/" ? page.title
+    : (page.topic ? page.topic + " Guides and Explainers" : page.title) + " | The Uncomanor";
   const url = origin + page.path;
   const a = page.article;
-  const image = origin + "/images/" + (a?.id ?? "aurora") + ".webp";
+  const cover = a ?? articles.find(item => item.topic === page.topic) ?? articles[0]!;
+  const image = origin + "/images/" + cover.id + ".webp";
+  const publisherInfo = {"@type":"Organization", name:"The Uncomanor", url:origin + "/about/", logo:origin + "/logo.svg"};
+  const schema = a ? [
+    {
+      "@context":"https://schema.org", "@type":"Article", headline:a.title, description:a.summary,
+      datePublished:a.published, articleSection:a.topic, mainEntityOfPage:url, image,
+      author:publisherInfo, publisher:publisherInfo, citation:Object.values(a.sources),
+    },
+    {
+      "@context":"https://schema.org", "@type":"BreadcrumbList",
+      itemListElement:[
+        {"@type":"ListItem", position:1, name:"Home", item:origin + "/"},
+        {"@type":"ListItem", position:2, name:a.topic, item:origin + topicPath(a.topic)},
+        {"@type":"ListItem", position:3, name:a.title, item:url},
+      ],
+    },
+  ] : page.path === "/" ? {
+    "@context":"https://schema.org", "@type":"WebSite", name:"The Uncomanor", url, publisher:publisherInfo,
+  } : null;
   return <html lang="en">
     <head>
       <meta charSet="utf-8"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <title>{title}</title>
       <meta name="description" content={page.description}/>
-      {page.private ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={url}/>}
+      {page.private ? <meta name="robots" content="noindex"/> : <><link rel="canonical" href={url}/><meta name="robots" content="max-image-preview:large"/></>}
       <meta name="google-adsense-account" content={"ca-" + publisher}/>
       {a && <script async crossOrigin="anonymous" src={"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-" + publisher}/>}
       <meta property="og:type" content={a ? "article" : "website"}/>
       <meta property="og:url" content={url}/><meta property="og:title" content={title}/>
       <meta property="og:description" content={page.description}/><meta property="og:image" content={image}/>
+      <meta property="og:site_name" content="The Uncomanor"/>
+      <meta property="og:image:alt" content={cover.alt}/>
+      <meta name="twitter:card" content="summary_large_image"/>
       <link rel="icon" href="/logo.svg"/>
       <link rel="preload" as="font" type="font/woff2" href="/inter.woff2" crossOrigin="anonymous"/>
       <link rel="stylesheet" href="/index.css"/>
       <script defer src="/frontend.js"/>
-      {a && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
-        "@context":"https://schema.org","@type":"Article",headline:a.title,description:a.summary,articleSection:a.topic,
-        mainEntityOfPage:url,image,author:{"@type":"Organization",name:"The Uncomanor",url:origin + "/about/"},
-        citation:Object.values(a.sources),
-      }).replaceAll("<","\\u003c")}}/>}
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replaceAll("<","\\u003c")}}/>}
     </head>
     <body>
       <a href="#main" className="skip">Skip to content</a>

@@ -171,3 +171,8 @@ figcaption{font-size:12px;color:var(--muted);margin-top:9px}
 @media(prefers-reduced-motion:reduce){
  .media:hover .photo{transform:none}
 }
+.prose p{white-space:pre-line}
+.prose .published{font:14px Inter,Helvetica,Arial,sans-serif;color:var(--muted);margin:30px 0 0}
+.reading .photo:is(.rosetta-stone,.senate,.amendments,.web-cache){max-height:610px;object-fit:contain;background:#f7f6f3}
+.photo.senate{object-position:50% 18%}
+.reading .photo.senate{object-position:center}

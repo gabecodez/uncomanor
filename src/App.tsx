@@ -145,8 +145,8 @@ function Info({ path }: { path: string }) {
   if (path === "/about/") return <>
     <p>The Uncomanor began in Lancaster, Pennsylvania, where Gabe Sullivan published independent reporting and commentary about technology and politics from April 2020 to October 2022.</p>
     <p>Today the site is a collection of short, illustrated guides. Each starts with a question or an object you can examine, from a line of poetry to a photograph taken in lunar orbit.</p>
-    <h2>How these guides are made</h2>
-    <p>The guides were written with AI assistance using the references linked in each guide. Those links lead to primary documents, museum collections, scientific agencies, and other background reading. Follow the credit below an image for its source and licensing details.</p>
+    <h2>Sources and image credits</h2>
+    <p>Each guide ends with links to sources and further reading, including primary documents, museum collections, and research from scientific agencies. Follow the credit below an image for its source and licensing details.</p>
     <h2>Corrections and contact</h2>
     <p>To suggest a correction, <a href="https://github.com/gabecodez/uncomanor/issues/new">open a public issue on GitHub</a> with the article link, the passage in question, and a supporting source. Please leave personal information out of public reports.</p>
     <p><a href="https://web.archive.org/web/20221005224119/https://www.uncomanor.com/">Visit the October 2022 front page at the Internet Archive</a>.</p>

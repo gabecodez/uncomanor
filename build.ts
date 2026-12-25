@@ -1,26 +1,27 @@
-import tailwind from "bun-plugin-tailwind";
-import { rm } from "node:fs/promises";
-import path from "node:path";
+import { cp, rm } from "node:fs/promises";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { App, origin, pages, publisher } from "./src/App";
 
-const outdir = path.join(process.cwd(), "dist");
-await rm(outdir, { recursive: true, force: true });
-
-const entrypoints = [...new Bun.Glob("src/**/*.html").scanSync()];
-
-const result = await Bun.build({
-  entrypoints,
-  outdir,
-  plugins: [tailwind],
-  minify: true,
-  target: "browser",
-  sourcemap: "linked",
-  define: {
-    "process.env.NODE_ENV": JSON.stringify("production"),
-  },
+if (new Set(pages.map(p => p.path)).size !== pages.length) throw Error("Duplicate page URL");
+await rm("dist", { recursive: true, force: true });
+await cp("public", "dist", { recursive: true });
+for (const asset of ["logo.svg","index.css"]) await cp("src/" + asset, "dist/" + asset);
+const bundle = await Bun.build({
+  entrypoints: ["src/frontend.tsx"], outdir: "dist", target: "browser", minify: true,
 });
+if (!bundle.success) throw new AggregateError(bundle.logs);
 
-for (const output of result.outputs) {
-  console.log(
-    ` ${path.relative(process.cwd(), output.path)}  ${(output.size / 1024).toFixed(1)} KB`,
-  );
+for (const page of pages) {
+  const html = "<!doctype html>" + renderToStaticMarkup(createElement(App, { page }));
+  await Bun.write("dist" + page.path + (page.path.endsWith("/") ? "index.html" : ""), html);
 }
+const urls = pages.filter(p => !p.private).map(p => `  <url><loc>${origin}${p.path}</loc></url>`);
+await Bun.write("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`);
+await Bun.write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await Bun.write("dist/ads.txt", `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
+console.log(`Built ${pages.length} pages and ${urls.length} sitemap entries`);

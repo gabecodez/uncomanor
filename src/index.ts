@@ -1,41 +1,17 @@
-import { serve } from "bun";
-import index from "./index.html";
+import "../build";
+import { resolve, sep } from "node:path";
 
-const server = serve({
-  routes: {
-    // Serve index.html for all unmatched routes.
-    "/*": index,
-
-    "/api/hello": {
-      GET() {
-        return Response.json({
-          message: "Hello, world!",
-          method: "GET",
-        });
-      },
-      PUT() {
-        return Response.json({
-          message: "Hello, world!",
-          method: "PUT",
-        });
-      },
-    },
-
-    "/api/hello/:name": (req) => {
-      const name = req.params.name;
-      return Response.json({
-        message: `Hello, ${name}!`,
-      });
-    },
-  },
-
-  development: process.env.NODE_ENV !== "production" && {
-    // Enable browser hot reloading in development
-    hmr: true,
-
-    // Echo console logs from the browser to the server
-    console: true,
-  },
+const root = resolve("dist");
+const server = Bun.serve({
+  hostname: "127.0.0.1", port: Number(process.env.PORT || 3000),
+  async fetch(request) {
+    const path = new URL(request.url).pathname;
+    const file = resolve(root, "." + path + (path.endsWith("/") ? "index.html" : ""));
+    if (file.startsWith(root + sep)) {
+      const asset = Bun.file(file);
+      if (await asset.exists()) return new Response(asset);
+    }
+    return new Response(Bun.file("dist/404.html"), { status: 404 });
+  }
 });
-
-console.log(`🚀 Server running at ${server.url}`);
+console.log("Preview", server.url.href);

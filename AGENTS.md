@@ -1,4 +1,4 @@
 # Working on The Uncomanor
 
-- See [README.md](README.md) for local setup.
-- `src/App.tsx` contains the retrospective, `src/index.css` styles it, and `build.ts` produces `dist/` for GitHub Pages. Preview content changes at phone and desktop widths.
+- See [README.md](README.md) for local setup and publishing.
+- Guide content lives in `src/library.ts`, templates in `src/App.tsx`, and styles in `src/index.css`. Preview changes at phone and desktop widths.

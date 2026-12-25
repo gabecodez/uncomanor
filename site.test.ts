@@ -29,3 +29,10 @@ test("sitemap, publisher and robots files agree with the site", async () => {
   expect(await Bun.file("dist/ads.txt").text()).toBe("google.com, " + publisher + ", DIRECT, f08c47fec0942fa0\n");
   expect(await Bun.file("dist/robots.txt").text()).toContain(origin + "/sitemap.xml");
 });
+
+test("legacy publication links serve the canonical notices", async () => {
+  for (const old of ["privacy-policy", "data-control", "about-us", "contact", "corrections-policy"]) {
+    const canonical = ["privacy-policy", "data-control"].includes(old) ? "privacy" : "about";
+    expect(await Bun.file("dist/" + old + "/index.html").text()).toBe(await Bun.file("dist/" + canonical + "/index.html").text());
+  }
+});

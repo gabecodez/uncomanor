@@ -25,3 +25,14 @@ ${urls.join("\n")}
 await Bun.write("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await Bun.write("dist/ads.txt", `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
 console.log(`Built ${pages.length} pages and ${urls.length} sitemap entries`);
+
+// Keep links from the original publication and its consent notices working.
+for (const [oldPath, target] of Object.entries({
+  "privacy-policy": "privacy",
+  "data-control": "privacy",
+  "about-us": "about",
+  "contact": "about",
+  "corrections-policy": "about",
+})) {
+  await cp("dist/" + target, "dist/" + oldPath, {recursive:true});
+}
